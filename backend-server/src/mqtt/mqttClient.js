@@ -2,7 +2,7 @@ const mqtt = require('mqtt');
 const pool = require('../config/db');
 
 // MQTT Broker
-const client = mqtt.connect('mqtt://172.20.10.3:1883');
+const client = mqtt.connect(process.env.MQTT_URL || 'mqtt://172.20.10.3:1883');
 
 // Subscribe to all node topics (must match ESP32)
 const topics = [
